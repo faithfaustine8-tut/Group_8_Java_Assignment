@@ -1,5 +1,6 @@
 package services;
 
+import models.Administrator;
 import models.LoginAccount;
 
 import javax.swing.JTextField;
@@ -21,13 +22,15 @@ public class AuthenticationService {
             return null;
         }
 
-        // Check every account in the user database
-        for (LoginAccount account : UserDatabase.getUsers()) {
+        // Check every administrator in the user database
+        for (Administrator admin : UserDatabase.getAdministrators()) {
 
-            if (account.getUsername().equalsIgnoreCase(username.trim())
-                    && account.getPassword().equals(password)) {
+            // The Administrator checks the password itself, so it is never read from outside
+            if (admin.getUsername().equalsIgnoreCase(username.trim())
+                    && admin.checkPassword(password)) {
 
-                return account;
+                // The screens only need the username and full name of whoever logged in
+                return new LoginAccount(admin.getUsername(), "", admin.getName());
             }
         }
 
@@ -78,4 +81,3 @@ public class AuthenticationService {
         return 0;
     }
 }
-

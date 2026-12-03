@@ -1,6 +1,7 @@
 package services;
 
 import models.NowShowing;
+import models.Screening;
 
 import javax.swing.Timer;
 import java.time.LocalDateTime;
@@ -34,6 +35,15 @@ public class ShowingCleanupService {
     /** True if the showing finished before the given moment. */
     public static boolean hasEnded(NowShowing showing, LocalDateTime now) {
         LocalDateTime end = showing.getShowingTime().plus(showing.getMovie().getDuration());
+        return end.isBefore(now);
+    }
+
+    /**
+     * Same rule for the Screening objects the theatre screen uses:
+     * a screening is over once its start time plus the movie's duration has passed.
+     */
+    public static boolean hasEnded(Screening screening, LocalDateTime now) {
+        LocalDateTime end = screening.getStartTime().plus(screening.getMovie().getDuration());
         return end.isBefore(now);
     }
 

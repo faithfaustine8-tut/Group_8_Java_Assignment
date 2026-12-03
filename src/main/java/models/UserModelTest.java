@@ -8,7 +8,7 @@ import java.util.List;
 public class UserModelTest {
     public static void main(String[] args) {
         Customer c = new Customer("C001", "Jane Doe", "0772 123 456");
-        Administrator a = new Administrator("A001", "Admin One", "admin@example.com", "dummyAdmin");
+        Administrator a = new Administrator("A001", "Admin One", "adminone", "dummyAdmin");
 
         // Polymorphism: both are Users
         User[] users = { c, a };
@@ -31,7 +31,7 @@ public class UserModelTest {
             System.out.println("Caught: " + e.getMessage());
         }
         try {
-            a.setEmail("not-an-email");
+            a.setUsername("has space");
         } catch (IllegalArgumentException e) {
             System.out.println("Caught: " + e.getMessage());
         }

@@ -1,21 +1,22 @@
 package services;
 
 import java.util.ArrayList;
-import models.LoginAccount;
+import models.Administrator;
 
 public class UserDatabase {
 
-    private static final ArrayList<LoginAccount> users = new ArrayList<>();
+    // The staff accounts that may log in. Dummy data only.
+    private static final ArrayList<Administrator> administrators = new ArrayList<>();
 
     static {
-        users.add(new LoginAccount("faustine", "pass123", "Abiro Faith Faustine"));
-        users.add(new LoginAccount("praise", "auth456", "Ndawula Praise Margaret"));
-        users.add(new LoginAccount("travis", "movies789", "Ssemaganda Travis Benjamin"));
-        users.add(new LoginAccount("j.p", "timer000", "Tuyishime Jeanpierre"));
-        users.add(new LoginAccount("wilfred", "pass123", "Majaliwa Wilfred"));
+        administrators.add(new Administrator("A001", "Abiro Faith Faustine", "faustine", "pass123"));
+        administrators.add(new Administrator("A002", "Ndawula Praise Margaret", "praise", "auth456"));
+        administrators.add(new Administrator("A003", "Ssemaganda Travis Benjamin", "travis", "movies789"));
+        administrators.add(new Administrator("A004", "Tuyishime Jeanpierre", "j.p", "timer000"));
+        administrators.add(new Administrator("A005", "Majaliwa Wilfred", "wilfred", "pass123"));
     }
 
-    public static ArrayList<LoginAccount> getUsers() {
-        return users;
+    public static ArrayList<Administrator> getAdministrators() {
+        return administrators;
     }
 }
