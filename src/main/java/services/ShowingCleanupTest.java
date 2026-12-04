@@ -2,6 +2,7 @@ package services;
 
 import models.Movie;
 import models.NowShowing;
+import models.Screening;
 import models.Theatre;
 
 import java.time.LocalDateTime;
@@ -39,5 +40,11 @@ public class ShowingCleanupTest {
         System.out.println(cleaner.isRunning());             // true
         cleaner.stop();
         System.out.println(cleaner.isRunning());             // false
+
+        // The same rule for the Screening objects used by the theatre screen
+        Screening endedScreening = new Screening(movie, "Standard Theatre", now.minusHours(3), 18000, "Available");
+        Screening futureScreening = new Screening(movie, "Standard Theatre", now.plusHours(2), 18000, "Available");
+        System.out.println(ShowingCleanupService.hasEnded(endedScreening, now));   // true
+        System.out.println(ShowingCleanupService.hasEnded(futureScreening, now));  // false
     }
 }

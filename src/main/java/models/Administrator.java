@@ -5,18 +5,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-
+/**
+ * The staff member who logs in and serves customers.
+ * Administrators manage movies and showings. The lists are passed in as
+ * parameters, so this class holds no movie data of its own and contains no UI code.
+ */
 public class Administrator extends User {
 
     /** Fixed ticket price in UGX for every showing. */
     public static final double TICKET_PRICE = 20000;
 
-    private String email;
+    private String username;
     private String password; // dummy data only in this assignment
 
-    public Administrator(String adminId, String name, String email, String password) {
+    public Administrator(String adminId, String name, String username, String password) {
         super(adminId, name);
-        this.email = requireValidEmail(email);
+        this.username = requireValidUsername(username);
         this.password = requireNonBlank(password, "Password");
     }
 
@@ -24,12 +28,12 @@ public class Administrator extends User {
         return getUserId();
     }
 
-    public String getEmail() {
-        return email;
+    public String getUsername() {
+        return username;
     }
 
-    public void setEmail(String email) {
-        this.email = requireValidEmail(email);
+    public void setUsername(String username) {
+        this.username = requireValidUsername(username);
     }
 
     public void setPassword(String password) {
@@ -160,13 +164,13 @@ public class Administrator extends User {
     @Override
     public String toString() {
         // password intentionally not included
-        return super.toString() + " [email=" + email + "]";
+        return super.toString() + " [username=" + username + "]";
     }
 
-    private static String requireValidEmail(String email) {
-        String cleaned = requireNonBlank(email, "Email");
-        if (!cleaned.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
-            throw new IllegalArgumentException("Email format is not valid: " + cleaned);
+    private static String requireValidUsername(String username) {
+        String cleaned = requireNonBlank(username, "Username");
+        if (cleaned.matches(".*\\s.*")) {   // any space, tab or newline inside
+            throw new IllegalArgumentException("Username must not contain spaces: " + cleaned);
         }
         return cleaned;
     }
